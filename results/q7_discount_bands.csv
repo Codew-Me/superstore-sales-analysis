@@ -1,0 +1,4 @@
+discount_band,order_lines,sales,profit,profit_margin_pct,pct_loss_making_lines
+0%,756,1493748,188189,12.6,46.3
+1-5%,3906,6932777,828183,11.9,48.3
+6% or more,3737,6489076,505396,7.8,54.2
