@@ -7,7 +7,7 @@ Which products, regions and customers make an office-supplies retailer money, an
 Superstore Sales – a sample retail dataset from Tableau with 8,399 order lines (5,496 orders) from a Canadian office-supplies store, January 2009 to December 2012. Each line has the order date, region, customer segment, product category and sub-category, sales, discount and profit.
 
 ## Tools
-PostgreSQL (data loading, grouping, CASE), Power BI (interactive dashboard), Python/Matplotlib (README charts)
+PostgreSQL (data loading, grouping, CASE), Power BI (interactive dashboard), Python (Pandas, Matplotlib, statsmodels) for the sales forecast and README charts
 
 ## Project Files
 | File | What it contains |
@@ -16,6 +16,7 @@ PostgreSQL (data loading, grouping, CASE), Power BI (interactive dashboard), Pyt
 | `sql/02_analysis.sql` | 9 business questions answered with SQL |
 | `results/` | The output of each query as a CSV file |
 | `dashboard/superstore_dashboard.pbix` | Power BI dashboard |
+| `sales_forecast.ipynb` | Forecasts monthly sales in Python (Holt-Winters) |
 | `make_charts.py` | Draws the charts below from the SQL results |
 | `data/superstore_sales.csv` | The dataset |
 
@@ -42,6 +43,19 @@ PostgreSQL (data loading, grouping, CASE), Power BI (interactive dashboard), Pyt
 ![Sales by category](images/sales_by_category.png)
 ![Margin by discount](images/margin_by_discount.png)
 
+## Sales Forecast
+I trained three methods on 2009-2011 and tested them on 2012, which the models had not seen.
+
+| Method | Average error (MAPE) on 2012 |
+|---|---|
+| Holt-Winters | 12.1% |
+| Average of the last 12 months | 13.0% |
+| Same month last year | 18.5% |
+
+Using Holt-Winters on all 48 months, the forecast for January to June 2013 is about **$1.75 million**. The model is only slightly better than a simple average, because monthly sales have a weak seasonal pattern.
+
+![Sales forecast](images/sales_forecast.png)
+
 ## Recommendations
 - Review the pricing, discounts and shipping costs of tables and bookcases, or reduce how many are sold at a loss.
 - Limit discounts above 5%, as they cut the profit margin by about a third.
@@ -51,4 +65,5 @@ PostgreSQL (data loading, grouping, CASE), Power BI (interactive dashboard), Pyt
 
 ## Limitations
 - The data is a sample dataset and ends in 2012.
+- The forecast was tested on one year only, and the methods were compared on that same year.
 - Profit includes discounts and shipping, but the data does not explain why individual orders made a loss.
