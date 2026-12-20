@@ -7,7 +7,7 @@ Which products, regions and customers make an office-supplies retailer money, an
 Superstore Sales – a sample retail dataset from Tableau with 8,399 order lines (5,496 orders) from a Canadian office-supplies store, January 2009 to December 2012. Each line has the order date, region, customer segment, product category and sub-category, sales, discount and profit.
 
 ## Tools
-PostgreSQL (data loading, grouping, CASE), Power BI (interactive dashboard), Python (Pandas, Matplotlib, statsmodels) for the sales forecast and README charts
+PostgreSQL (data loading, grouping, CASE), Power BI (interactive dashboard, DAX measures, what-if parameter), Python (Pandas, Matplotlib, statsmodels) for the sales forecast and README charts
 
 ## Project Files
 | File | What it contains |
@@ -15,7 +15,7 @@ PostgreSQL (data loading, grouping, CASE), Power BI (interactive dashboard), Pyt
 | `sql/01_create_and_load.sql` | Creates the table, loads the CSV, fixes a spelling error and checks the data |
 | `sql/02_analysis.sql` | 9 business questions answered with SQL |
 | `results/` | The output of each query as a CSV file |
-| `dashboard/superstore_dashboard.pbix` | Power BI dashboard |
+| `dashboard/superstore_dashboard.pbix` | Power BI dashboard with a what-if sales growth slider |
 | `sales_forecast.ipynb` | Forecasts monthly sales in Python (Holt-Winters) |
 | `make_charts.py` | Draws the charts below from the SQL results |
 | `data/superstore_sales.csv` | The dataset |
@@ -28,6 +28,16 @@ PostgreSQL (data loading, grouping, CASE), Power BI (interactive dashboard), Pyt
 
 ## Power BI Dashboard
 ![Power BI dashboard](images/powerbi_dashboard.png)
+
+- **KPI cards:** profit margin, total profit, total sales and number of orders, built with DAX measures (`SUM`, `DIVIDE`, `DISTINCTCOUNT`).
+- **Charts:** sales by quarter, and profit by product sub-category (tables and bookcases show a loss).
+- **What-if slider:** choose a sales growth % and the Expected Sales card updates. For example, 10% growth takes total sales from $14.92M to $16.41M.
+
+```
+Expected Sales = [Total Sales] * (1 + [growth % chosen on the slider] / 100)
+```
+
+The slider is a simple "what if" calculation, not a prediction. The prediction is in the Sales Forecast section below.
 
 ## Key Findings
 1. **Total sales were $14.9 million with $1.52 million profit, a 10.2% profit margin.** Sales were highest in 2009 ($4.2M) and the margin dropped to 9.2% in 2012.
