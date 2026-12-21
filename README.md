@@ -16,6 +16,7 @@ PostgreSQL (data loading, grouping, CASE), Power BI (interactive dashboard, DAX 
 | `sql/02_analysis.sql` | 9 business questions answered with SQL |
 | `results/` | The output of each query as a CSV file |
 | `dashboard/superstore_dashboard.pbix` | Power BI dashboard with a what-if sales growth slider |
+| `presentation/superstore_presentation.pptx` | Slides summarising the project |
 | `sales_forecast.ipynb` | Forecasts monthly sales in Python (Holt-Winters) |
 | `make_charts.py` | Draws the charts below from the SQL results |
 | `data/superstore_sales.csv` | The dataset |
@@ -27,14 +28,18 @@ PostgreSQL (data loading, grouping, CASE), Power BI (interactive dashboard, DAX 
 - 63 rows have no product base margin. This column is not used in the analysis, so the rows were kept.
 
 ## Power BI Dashboard
-![Power BI dashboard](images/powerbi_dashboard.png)
+![Power BI dashboard](images/powerbi.png)
 
 - **KPI cards:** profit margin, total profit, total sales and number of orders, built with DAX measures (`SUM`, `DIVIDE`, `DISTINCTCOUNT`).
 - **Charts:** sales by quarter, and profit by product sub-category (tables and bookcases show a loss).
-- **What-if slider:** choose a sales growth % and the Expected Sales card updates. For example, 10% growth takes total sales from $14.92M to $16.41M.
+- **What-if slider:** choose a sales growth % (shown at 25% above). Five visuals update with it.
+  - **Expected Sales card:** growth applied to all sales. 10% takes total sales from $14.92M to $16.41M.
+  - **Three donut charts (scenario: grow high-margin products only):** growth is applied to Technology and Office Supplies, while loss-making Furniture stays the same. The donuts show scenario sales by category, scenario profit by category and scenario profit by customer segment. At 25% growth, profit rises from $1.52M to $1.87M and Furniture's share of profit falls from 7.7% to 6.3%.
 
 ```
-Expected Sales = [Total Sales] * (1 + [growth % chosen on the slider] / 100)
+Expected Sales  = [Total Sales] * (1 + growth % / 100)
+Scenario Profit = sum over categories of profit * (1 + growth % / 100),
+                  except Furniture, which keeps its current profit
 ```
 
 The slider is a simple "what if" calculation, not a prediction. The prediction is in the Sales Forecast section below.
